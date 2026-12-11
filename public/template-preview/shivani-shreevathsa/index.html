@@ -253,4 +253,29 @@
 		}
 	})();
 </script>
-</body></html>
+<script id="__shivaniHelper">
+document.addEventListener('DOMContentLoaded', function() {
+  // Reveal any SSR elements stuck at opacity: 0
+  document.querySelectorAll('[style*="opacity:0"], [style*="opacity: 0"]').forEach(function(el) {
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    el.style.opacity = '1';
+    el.style.transform = 'none';
+  });
+
+  // Wire "Tap the scroll to open" + background wedding-song.mp3
+  var audio = new Audio('/wedence-wedding-website/template-preview/shivani-shreevathsa/__l5e/assets-v1/1e6dbef6-f395-4dc0-a18f-76b69bd2a3eb/wedding-song.mp3');
+  audio.loop = true;
+  document.querySelectorAll('button, [role="button"], div, p, span').forEach(function(el) {
+    if (el.children.length === 0 && /tap the scroll to open/i.test(el.textContent || '')) {
+      var card = el.closest('section, div[class*="cursor-pointer"], div') || el;
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', function() {
+        audio.play().catch(function(){});
+        var next = card.closest('section') && card.closest('section').nextElementSibling;
+        if (next) next.scrollIntoView({ behavior: 'smooth' });
+        else window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' });
+      });
+    }
+  });
+});
+</script></body></html>
