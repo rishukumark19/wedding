@@ -544,7 +544,55 @@ export function WedencePage({ html, extraCss = [] }: WedencePageProps) {
         c.style.cursor = "pointer";
         c.addEventListener("click", () => setFontIdx(idx));
       });
+      let fi = 0;
+      setInterval(() => {
+        fi = (fi + 1) % fontChips.length;
+        setFontIdx(fi);
+      }, 2400);
     }
+
+    // Auto-animate Demos-module scenes as they enter viewport (bars, feed, wishes, import rows, sort people, tick rows, alerts)
+    document.querySelectorAll<HTMLElement>('[class*="FeaturesTour-module__"][class*="__sceneDemo"]').forEach((scene) => {
+      let animated = false;
+      const runScene = () => {
+        if (animated) return;
+        animated = true;
+        scene.querySelectorAll<HTMLElement>('[class*="__wish"], [class*="__feedItem"], [class*="__previewRows"] > *, [class*="__person"], [class*="__tickRows"] > *, [class*="__room"]').forEach((item, i) => {
+          item.style.opacity = "0";
+          item.style.transform = "translateY(10px)";
+          item.style.transition = `opacity 0.45s ease ${i * 110}ms, transform 0.45s ease ${i * 110}ms`;
+          requestAnimationFrame(() => {
+            item.style.opacity = "1";
+            item.style.transform = "none";
+          });
+        });
+        scene.querySelectorAll<HTMLElement>('[class*="__barTrack"] > *, [class*="__barHot"]').forEach((bar, i) => {
+          const origW = bar.style.width || "78%";
+          bar.style.width = "0%";
+          bar.style.transition = `width 0.9s cubic-bezier(0.22,1,0.36,1) ${180 + i * 120}ms`;
+          requestAnimationFrame(() => { bar.style.width = origW; });
+        });
+        scene.querySelectorAll<HTMLElement>('[class*="__alert"], [class*="__heartPop"], [class*="__replied"]').forEach((pop, i) => {
+          pop.style.opacity = "0";
+          pop.style.transform = "scale(0.9)";
+          pop.style.transition = `opacity 0.5s ease ${350 + i * 120}ms, transform 0.5s cubic-bezier(0.22,1,0.36,1) ${350 + i * 120}ms`;
+          requestAnimationFrame(() => {
+            pop.style.opacity = "1";
+            pop.style.transform = "scale(1)";
+          });
+        });
+      };
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            runScene();
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.15 }
+      );
+      obs.observe(scene);
+    });
 
     // Filter / chip / fnChip / modeSwitch / pill / sendBtn interactivity
     document.querySelectorAll<HTMLElement>('[class*="Demos-module__"][class*="__filter"]').forEach((chip) => {
