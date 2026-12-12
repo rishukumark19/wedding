@@ -25,7 +25,7 @@ export const site = {
     title: "Free Wedding Website & Digital Invitation — Wedence",
     description:
       "Create a free wedding website and digital invitation for your Indian wedding, free forever. Animated templates, per-function RSVPs, WhatsApp invites & guest management.",
-    domain: "https://rishukumar.is-a.dev/wedding",
+    domain: "https://crosstech.in/wedding",
   },
 
   contact: {
