@@ -495,8 +495,38 @@ export function WedencePage({ html, extraCss = [] }: WedencePageProps) {
     // 13. /features complete HeroTiles + 21 sceneDemo animations
     const cleanupFeatures = initFeaturesAnimations();
 
+    // 14. /whatsapp hero phone animated conversation
+    const waChatBody = document.querySelector<HTMLElement>('[class*="WhatsApp-module__"][class*="__body"]');
+    let waInterval: ReturnType<typeof setInterval> | null = null;
+    if (waChatBody && waChatBody.children.length === 0) {
+      const msgs = [
+        { out: false, text: "Priya & Rahul invite you to their wedding celebrations in Jaipur · 25–27 Jan 2027 ✨" },
+        { out: false, text: "Tap below to open your personal invitation & RSVP in 15 seconds." },
+        { out: true, text: "Yes! Attending Mehendi, Sangeet & Wedding — 3 guests 🎉" },
+        { out: false, text: "Confirmed! Your QR welcome pass & hotel room details are saved here." },
+      ];
+      const renderWa = () => {
+        waChatBody.innerHTML = "";
+        msgs.forEach((m, i) => {
+          setTimeout(() => {
+            const b = document.createElement("div");
+            b.style.cssText = `max-width:82%;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.4;box-shadow:0 1px 2px rgba(0,0,0,0.08);opacity:0;transform:translateY(10px);transition:opacity 0.4s ease, transform 0.4s ease;align-self:${m.out ? "flex-end" : "flex-start"};background:${m.out ? "#d9fdd3" : "#ffffff"};color:#111b21;`;
+            b.textContent = m.text;
+            waChatBody.appendChild(b);
+            requestAnimationFrame(() => {
+              b.style.opacity = "1";
+              b.style.transform = "none";
+            });
+          }, 300 + i * 950);
+        });
+      };
+      renderWa();
+      waInterval = setInterval(renderWa, 6200);
+    }
+
     return () => {
       cleanupFeatures();
+      if (waInterval) clearInterval(waInterval);
       faqBtns.forEach((b) => b.removeEventListener("click", onFaqClick));
       anchorLinks.forEach((l) => l.removeEventListener("click", onAnchorClick));
       if (menuBtn) menuBtn.removeEventListener("click", onMenuClick);
