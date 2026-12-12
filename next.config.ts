@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   basePath: isGithubActions ? "/wedding" : "",
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGithubActions ? "/wedding" : "",
+  },
   images: {
     unoptimized: true,
   },
