@@ -491,32 +491,111 @@ export function WedencePage({ html, extraCss = [] }: WedencePageProps) {
       setTimeout(syncWaHeight, 1500);
     });
 
-    // 13. /features Demos-module interactive chips, toggles, RSVP pills & RollingChat
-    document.querySelectorAll<HTMLElement>('[class*="Demos-module__"][class*="__toggle"]').forEach((t) => {
+    // 13. /features FeaturesTour chapter nav + Demos-module interactive scenes
+    const chapterChips = Array.from(document.querySelectorAll<HTMLElement>('[class*="FeaturesTour-module__"][class*="__chapterChip"]'));
+    if (chapterChips.length > 0) {
+      const onCls =
+        chapterChips.flatMap((c) => Array.from(c.classList)).find((c) => c.includes("chapterOn")) ||
+        "FeaturesTour-module__JxaeSG__chapterOn";
+      const chapters = Array.from(document.querySelectorAll<HTMLElement>('[class*="FeaturesTour-module__"][class*="__chapter"]'));
+      const updateChapterNav = () => {
+        const triggerY = window.innerHeight * 0.35;
+        let activeIdx = 0;
+        chapters.forEach((ch, idx) => {
+          if (ch.getBoundingClientRect().top <= triggerY) activeIdx = idx;
+        });
+        chapterChips.forEach((chip, idx) => {
+          if (idx === activeIdx) chip.classList.add(onCls);
+          else chip.classList.remove(onCls);
+        });
+      };
+      window.addEventListener("scroll", updateChapterNav, { passive: true });
+      updateChapterNav();
+    }
+
+    // Scene toggles (Scene 1 & Scene 20)
+    document.querySelectorAll<HTMLElement>('[class*="Demos-module__"][class*="__toggle"]').forEach((t, idx) => {
       t.style.cursor = "pointer";
       t.addEventListener("click", () => {
-        const isOn = Array.from(t.classList).some((c) => c.includes("toggleOn"));
         const onCls = Array.from(t.classList).find((c) => c.includes("toggleOn")) || "Demos-module__SSQI-q__toggleOn";
+        const isOn = t.classList.contains(onCls);
         if (isOn) t.classList.remove(onCls);
         else t.classList.add(onCls);
+        const miniBlocks = document.querySelectorAll<HTMLElement>('[class*="Demos-module__"][class*="__miniBlock"]');
+        if (miniBlocks[idx]) {
+          miniBlocks[idx].style.transition = "opacity 0.3s ease, transform 0.3s ease";
+          miniBlocks[idx].style.opacity = isOn ? "0.2" : "1";
+        }
       });
     });
 
-    document.querySelectorAll<HTMLElement>('[class*="Demos-module__"][class*="__chip"], [class*="Demos-module__"][class*="__filter"]').forEach((chip) => {
+    // Scene 2 Font switcher + auto-cycle
+    const fontNames = document.querySelector<HTMLElement>('[class*="Demos-module__"][class*="__fontNames"]');
+    const fontChips = Array.from(document.querySelectorAll<HTMLElement>('[class*="Demos-module__"][class*="__fontChips"] [class*="__chip"]'));
+    const fontFamilies = ["var(--font-cormorant), Georgia, serif", "var(--font-cinzel), Georgia, serif", "var(--font-great-vibes), cursive", "var(--font-lato), sans-serif"];
+    if (fontNames && fontChips.length > 0) {
+      const chipOnCls = fontChips.flatMap((c) => Array.from(c.classList)).find((c) => c.includes("chipOn")) || "Demos-module__SSQI-q__chipOn";
+      const setFontIdx = (idx: number) => {
+        fontChips.forEach((c, i) => (i === idx ? c.classList.add(chipOnCls) : c.classList.remove(chipOnCls)));
+        fontNames.style.transition = "opacity 0.25s ease";
+        fontNames.style.fontFamily = fontFamilies[idx % fontFamilies.length];
+      };
+      fontChips.forEach((c, idx) => {
+        c.style.cursor = "pointer";
+        c.addEventListener("click", () => setFontIdx(idx));
+      });
+    }
+
+    // Filter / chip / fnChip / modeSwitch / pill / sendBtn interactivity
+    document.querySelectorAll<HTMLElement>('[class*="Demos-module__"][class*="__filter"]').forEach((chip) => {
       chip.style.cursor = "pointer";
       chip.addEventListener("click", () => {
         const parent = chip.parentElement;
         if (!parent) return;
-        const onSuffix = chip.className.includes("filter") ? "filterOn" : "chipOn";
-        const activeCls =
-          Array.from(parent.querySelectorAll<HTMLElement>("*"))
-            .flatMap((el) => Array.from(el.classList))
-            .find((c) => c.includes(onSuffix)) || `Demos-module__SSQI-q__${onSuffix}`;
+        const activeCls = "Demos-module__SSQI-q__filterOn";
         parent.querySelectorAll<HTMLElement>("*").forEach((el) => el.classList.remove(activeCls));
         chip.classList.add(activeCls);
       });
     });
 
+    document.querySelectorAll<HTMLElement>('[class*="Demos-module__"][class*="__fnChip"]').forEach((fc) => {
+      fc.style.cursor = "pointer";
+      fc.addEventListener("click", () => fc.classList.toggle("Demos-module__SSQI-q__fnChipOff"));
+    });
+
+    document.querySelectorAll<HTMLElement>('[class*="Demos-module__"][class*="__modeSwitch"]').forEach((ms) => {
+      ms.style.cursor = "pointer";
+      ms.addEventListener("click", () => ms.classList.toggle("Demos-module__SSQI-q__modeOn"));
+    });
+
+    document.querySelectorAll<HTMLElement>('[class*="Demos-module__"][class*="__sendBtn"]').forEach((sb) => {
+      sb.style.cursor = "pointer";
+      sb.addEventListener("click", () => {
+        sb.classList.add("Demos-module__SSQI-q__sendDone");
+        const toast = sb.closest('[class*="sceneDemo"]')?.querySelector<HTMLElement>('[class*="__toast"]');
+        if (toast) {
+          toast.style.transition = "opacity 0.35s ease, transform 0.35s ease";
+          toast.style.opacity = "1";
+          toast.style.transform = "none";
+        }
+      });
+    });
+
+    // Gate open animation on scroll (Scene 15)
+    document.querySelectorAll<HTMLElement>('[class*="Demos-module__"][class*="__gate"]').forEach((gate) => {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            setTimeout(() => gate.classList.add("Demos-module__SSQI-q__gateOpen"), 450);
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.3 }
+      );
+      obs.observe(gate);
+    });
+
+    // RollingChat staggered bubble reveal
     document.querySelectorAll<HTMLElement>('[class*="RollingChat-module__"][class*="__body"]').forEach((chatBody) => {
       const bubbles = Array.from(chatBody.querySelectorAll<HTMLElement>('[class*="__bubble"]'));
       bubbles.forEach((b, i) => {
