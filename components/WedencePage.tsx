@@ -307,8 +307,9 @@ export function WedencePage({ html, extraCss = [] }: WedencePageProps) {
         btn.addEventListener("click", () => {
           const container = btn.parentElement;
           if (container && !container.querySelector("iframe")) {
+            const base = BASE_PATH || (window.location.pathname.startsWith("/wedding") ? "/wedding" : "");
             const iframe = document.createElement("iframe");
-            iframe.src = `${BASE_PATH}/eur1/`;
+            iframe.src = `${base}/eur1/`;
             iframe.title = "Live wedding invitation demo";
             iframe.style.cssText =
               "width:100%;height:100%;border:0;position:absolute;inset:0;z-index:20;border-radius:inherit;background:#0d1323;";
