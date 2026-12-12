@@ -308,7 +308,16 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.style.opacity = '0';
         btn.style.pointerEvents = 'none';
         const curtainWrap = btn.closest('[class*="curtain"]');
-        if (curtainWrap) curtainWrap.style.pointerEvents = 'none';
+        if (curtainWrap) {
+          curtainWrap.style.pointerEvents = 'none';
+          setTimeout(() => { curtainWrap.style.display = 'none'; }, 900);
+        }
+        document.querySelectorAll('main *, section *').forEach((el) => {
+          if (getComputedStyle(el).opacity === '0') {
+            el.style.transition = 'opacity 0.6s ease';
+            el.style.opacity = '1';
+          }
+        });
       });
     }
   });
