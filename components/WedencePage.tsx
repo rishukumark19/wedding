@@ -496,7 +496,7 @@ export function WedencePage({ html, extraCss = [] }: WedencePageProps) {
     const cleanupFeatures = initFeaturesAnimations();
 
     // 14. /whatsapp hero phone animated conversation
-    const waChatBody = document.querySelector<HTMLElement>('[class*="WhatsApp-module__"][class*="__body"]');
+    const waChatBody = document.querySelector<HTMLElement>('[class*="WhatsApp-module__"][class*="__waLines"]');
     let waInterval: ReturnType<typeof setInterval> | null = null;
     if (waChatBody) {
       const msgs = [
@@ -509,8 +509,8 @@ export function WedencePage({ html, extraCss = [] }: WedencePageProps) {
         waChatBody.innerHTML = "";
         msgs.forEach((m, i) => {
           setTimeout(() => {
-            const b = document.createElement("div");
-            b.style.cssText = `max-width:82%;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.4;box-shadow:0 1px 2px rgba(0,0,0,0.08);opacity:0;transform:translateY(10px);transition:opacity 0.4s ease, transform 0.4s ease;align-self:${m.out ? "flex-end" : "flex-start"};background:${m.out ? "#d9fdd3" : "#ffffff"};color:#111b21;`;
+            const b = document.createElement("li");
+            b.style.cssText = `list-style:none;max-width:85%;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.4;box-shadow:0 1px 2px rgba(0,0,0,0.08);opacity:0;transform:translateY(10px);transition:opacity 0.4s ease, transform 0.4s ease;align-self:${m.out ? "flex-end" : "flex-start"};background:${m.out ? "#d9fdd3" : "#ffffff"};color:#111b21;`;
             b.textContent = m.text;
             waChatBody.appendChild(b);
             requestAnimationFrame(() => {
