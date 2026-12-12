@@ -1,0 +1,466 @@
+// ============================================================
+// SITE CONFIGURATION — Edit this file to customize the wedding site
+// ============================================================
+
+const isGithubActions = process.env.GITHUB_ACTIONS === "true";
+export const BASE_PATH = isGithubActions ? "/wedding" : "";
+export const withBase = (path: string) =>
+  path.startsWith("http") ? path : `${BASE_PATH}${path}`;
+
+export const site = {
+  brand: {
+    name: "Wedence",
+    tagline: "Free Wedding Website & Digital Invitation",
+    primaryColor: "#f07818",
+    primaryDeep: "#d4650e",
+    gold: "#b9902f",
+    ink: "#221e17",
+    inkSoft: "#5c564b",
+    surface: "#ffffff",
+    surfaceWarm: "#fbf9f3",
+    surfaceTint: "#f6f5f2",
+    forest: "#141e19",
+  },
+
+  seo: {
+    title: "Free Wedding Website & Digital Invitation — Wedence",
+    description:
+      "Create a free wedding website and digital invitation for your Indian wedding, free forever. Animated templates, per-function RSVPs, WhatsApp invites & guest management.",
+    domain: "https://rishukumar.is-a.dev/wedding",
+  },
+
+  contact: {
+    email: "hello@wedence.in",
+    whatsapp: "919255116455",
+    whatsappMessage: "Hi Wedence! I have a question.",
+  },
+
+  nav: [
+    { label: "Demos", href: "/#demos" },
+    { label: "Features", href: "/features/" },
+    { label: "Templates", href: "/templates/" },
+    { label: "WhatsApp", href: "/whatsapp/" },
+    { label: "Pricing", href: "/pricing/" },
+    { label: "FAQ", href: "/#faq" },
+  ],
+
+  hero: {
+    eyebrow: "Free forever · No watermark",
+    headlineWords: ["Every", "guest,", "every", "function,"],
+    headlineScript: "one quiet place.",
+    sub: "Animated wedding websites & digital invitations built for multi-day Indian weddings — with per-function RSVPs, WhatsApp invites, and live guest tracking.",
+    bullets: [
+      "Free wedding website & digital invitation — free forever",
+      "Per-function invites (Haldi, Mehendi, Sangeet, Wedding, Reception)",
+      "WhatsApp delivery & tap-to-RSVP in 15 seconds",
+    ],
+    primaryCta: { label: "Create free invitation", href: "/create/" },
+    secondaryCta: { label: "Explore templates", href: "/templates/" },
+    note: "No app download required · Built for families & planners",
+    liveCount: "1,420+ couples celebrating",
+    floatingBadges: [
+      { label: "Mehendi", value: "142 coming", pos: "top-left" },
+      { label: "Reminder sent", value: "to 38 guests", pos: "mid-right" },
+      { label: "Room 204", value: "Sharma family", pos: "bot-left" },
+      { label: "Checked in", value: "4 guests", pos: "bot-right" },
+    ],
+  },
+
+  templates: [
+    {
+      slug: "wedding-cinema",
+      name: "Wedding Cinema",
+      tone: "Cinematic / Film",
+      price: "Free",
+      tag: "Most Popular",
+      rating: "4.9",
+      reviews: "3,412",
+      image: "/assets/neel-mahal/01-palace-opening.webp",
+      previewUrl: "/template-preview/wedding-cinema",
+      external: false,
+    },
+    {
+      slug: "bellagio",
+      name: "Bellagio",
+      tone: "Italian Luxury / Editorial",
+      price: "Free",
+      tag: "Editor's Pick",
+      rating: "4.8",
+      reviews: "2,890",
+      image: "/landing/your-moment.webp",
+      previewUrl: "/template-preview/bellagio",
+      external: false,
+    },
+    {
+      slug: "shiv-parvati",
+      name: "Shiv Parvati",
+      tone: "Traditional Hindu / Sacred",
+      price: "₹799",
+      tag: "Festive Season",
+      rating: "4.9",
+      reviews: "2,458",
+      image: "/assets/Shiv_parwati/temple_gate.webp",
+      previewUrl: "/template-preview/shiv-parvati",
+      external: false,
+    },
+    {
+      slug: "shivani-shreevathsa",
+      name: "Shivani & Shreevathsa",
+      tone: "South Indian / Sacred",
+      price: "Custom",
+      tag: "Live Showcase",
+      rating: "5.0",
+      reviews: "1,120",
+      image: "/landing/designed-day.webp",
+      previewUrl: "https://shivani-shreevathsa-celebration.lovable.app/",
+      external: true,
+    },
+    {
+      slug: "neel-mahal",
+      name: "Neel Mahal",
+      tone: "Royal Indian / Illustrated",
+      price: "₹499",
+      tag: "Jaipur Heritage",
+      rating: "4.6",
+      reviews: "2,671",
+      image: "/assets/neel-mahal/01-palace-opening.webp",
+      previewUrl: "/template-preview/neel-mahal",
+      external: false,
+    },
+    {
+      slug: "mehfil-e-noor",
+      name: "Mehfil-e-Noor",
+      tone: "Nikah / Moonlit",
+      price: "₹499",
+      tag: "Nikah & Walima",
+      rating: "4.7",
+      reviews: "1,940",
+      image: "/themes/mehfil-e-noor/mosque.webp",
+      previewUrl: "/template-preview/mehfil-e-noor",
+      external: false,
+    },
+    {
+      slug: "rang-mahal",
+      name: "Rang Mahal",
+      tone: "Rajasthani / Heritage",
+      price: "₹799",
+      tag: "Palace",
+      rating: "4.8",
+      reviews: "1,765",
+      image: "/assets/rang-mahal/concepts/01-city-gates-mobile.webp",
+      previewUrl: "/template-preview/rang-mahal",
+      external: false,
+    },
+    {
+      slug: "kashi",
+      name: "Kashi Dawn",
+      tone: "Ghats / Spiritual",
+      price: "₹799",
+      tag: "Varanasi",
+      rating: "4.8",
+      reviews: "1,520",
+      image: "/assets/kashi/backgrounds/kashi-env-01-river-arrival.webp",
+      previewUrl: "/template-preview/kashi",
+      external: false,
+    },
+    {
+      slug: "santorini",
+      name: "Santorini Blue",
+      tone: "Destination / Coastal",
+      price: "₹999",
+      tag: "Destination",
+      rating: "4.9",
+      reviews: "1,680",
+      image: "/assets/santorini/events/church-background.webp",
+      previewUrl: "/template-preview/santorini",
+      external: false,
+    },
+    {
+      slug: "madras-malligai",
+      name: "Madras Malligai",
+      tone: "South Indian / Courtyard",
+      price: "₹799",
+      tag: "Chennai",
+      rating: "4.8",
+      reviews: "1,340",
+      image: "/assets/chennai-madras-malligai/environments/chennai-env-01-heritage-entrance-mobile.webp",
+      previewUrl: "/template-preview/madras-malligai",
+      external: false,
+    },
+    {
+      slug: "kasavu",
+      name: "Kasavu",
+      tone: "Kerala / Backwaters",
+      price: "₹799",
+      tag: "Kumarakom",
+      rating: "4.9",
+      reviews: "1,410",
+      image: "/assets/kasavu/environments/kasavu-env-01-padippura-dawn-mobile.webp",
+      previewUrl: "/template-preview/kasavu",
+      external: false,
+    },
+    {
+      slug: "lake-como-letters",
+      name: "Lake Como Letters",
+      tone: "Editorial / Letters",
+      price: "₹999",
+      tag: "Classic",
+      rating: "4.7",
+      reviews: "2,316",
+      image: "/landing/wedding-venue.webp",
+      previewUrl: "/template-preview/lake-como-letters",
+      external: false,
+    },
+  ],
+
+  chaosToOrder: {
+    eyebrow: "Guest management",
+    titleWords: ["300", "guests.", "7", "functions.", "One", "answer."],
+    lede: "The invite is the easy part. Then comes everything else —",
+    chips: ["300 guests", "7 events", "out-station travel", "per-function privacy", "live headcounts"],
+    bubbles: [
+      { text: "Mehendi pe aa rahe ho? 🙏", left: "4%", top: "4%", rotate: "-3deg", right: false },
+      { text: "confirm kiya??", left: "56%", top: "10%", rotate: "2deg", right: true },
+      { text: "2 log ya 3?", left: "10%", top: "24%", rotate: "2deg", right: false },
+      { text: "Reception kab hai?", left: "50%", top: "32%", rotate: "-2deg", right: true },
+      { text: "Sharma ji ka number hai?", left: "2%", top: "46%", rotate: "-1deg", right: false },
+      { text: "Hotel book hua?", left: "58%", top: "54%", rotate: "3deg", right: true },
+      { text: "Veg ya non-veg? 🥲", left: "8%", top: "68%", rotate: "2deg", right: false },
+      { text: "Location bhejo pls", left: "52%", top: "78%", rotate: "-3deg", right: true },
+    ],
+    functions: [
+      { name: "Haldi", count: 142, ratio: 0.5 },
+      { name: "Mehendi", count: 198, ratio: 0.7 },
+      { name: "Sangeet", count: 248, ratio: 0.86 },
+      { name: "Wedding", count: 284, ratio: 0.96 },
+      { name: "Reception", count: 261, ratio: 0.9 },
+    ],
+    rows: [
+      { num: "01", title: "Per-function visibility", desc: "Each guest only sees the functions they are invited to — Haldi stays intimate while Reception goes to all 300." },
+      { num: "02", title: "Family & +1 grouping", desc: "Collect one RSVP for an entire household with dietary notes, kids count, and arrival dates." },
+      { num: "03", title: "Rooms, flights & shuttles", desc: "Track out-station arrivals, assign hotel rooms, and share pickup details automatically." },
+    ],
+  },
+
+  whatsapp: {
+    eyebrow: "On WhatsApp",
+    titleWords: ["Right", "inside", "your", "guests’", "WhatsApp."],
+    lede: "What one guest sees, from the save-the-date to the morning after. No app to download, no form to fill.",
+    steps: [
+      { num: "01", bold: "Save the date", text: "a photo card and the link to your wedding website." },
+      { num: "02", bold: "Formal invitation", text: "delivered with a personal greeting and venue map." },
+      { num: "03", bold: "Tap-to-RSVP", text: "guests confirm function by function in 15 seconds." },
+      { num: "04", bold: "Day-of reminders", text: "dress code, baraat timing, and live check-in pass." },
+    ],
+    iframeSrc: "/demos/whatsapp-journey.html?embed=1",
+  },
+
+  journey: {
+    eyebrow: "End to end",
+    titleWords: ["From", "save-the-date", "to", "the", "last", "goodbye."],
+    lede: "Every step of the wedding, two ways: run it yourself with Wedence, or let our team run it for you.",
+    stations: [
+      {
+        step: "01 · Save the date",
+        title: "The date, before the details",
+        you: "A save-the-date link with its own date and countdown.",
+        team: "We send it to your whole list.",
+      },
+      {
+        step: "02 · The invite",
+        title: "One link for every function",
+        you: "An animated invite and wedding website, free.",
+        team: "We set it up and write the messages.",
+      },
+      {
+        step: "03 · RSVPs",
+        title: "Answers, function by function",
+        you: "Each guest replies only for the events they’re invited to.",
+        team: "We send gentle reminders on WhatsApp.",
+      },
+      {
+        step: "04 · Logistics",
+        title: "Travel, stay & room blocks",
+        you: "Track flight timings, hotel check-ins & shuttle lists.",
+        team: "We coordinate pickups with your guests.",
+      },
+      {
+        step: "05 · Wedding morning",
+        title: "Live updates on the day",
+        you: "Instant WhatsApp broadcasts for baraat & venue changes.",
+        team: "Dedicated coordinator on WhatsApp all weekend.",
+      },
+      {
+        step: "06 · At the gate",
+        title: "Smooth QR welcome & seating",
+        you: "Scan guest passes & see live check-in counts.",
+        team: "Live check-in support for your hospitality desk.",
+      },
+      {
+        step: "07 · After the pheras",
+        title: "Thank-yous & shared album",
+        you: "Share the wedding photo gallery in one tap.",
+        team: "We send personalized thank-you notes to every family.",
+      },
+    ],
+  },
+
+  dayCards: [
+    {
+      kicker: "01 · Digital Welcome Pass",
+      title: "Personal QR pass for every family",
+      desc: "Guests open their WhatsApp pass at the hotel or mandap entrance for instant check-in.",
+      badge: "Checked in · 284 / 300",
+    },
+    {
+      kicker: "02 · Live Hospitality Desk",
+      title: "Real-time arrivals & room status",
+      desc: "Your welcome desk sees who has landed, which room they’re in, and who still needs pickup.",
+      badge: "Live sync · Zero spreadsheets",
+    },
+    {
+      kicker: "03 · Instant Schedule Updates",
+      title: "Broadcast changes in one tap",
+      desc: "Baraat starting 20 minutes late? Rain moved Sangeet indoors? Notify everyone on WhatsApp immediately.",
+      badge: "Delivered to 300 guests",
+    },
+  ],
+
+  stories: [
+    {
+      useCase: "3-day Udaipur destination wedding",
+      quote: "“Every auntie and cousin actually RSVP’d on WhatsApp within two days. Having separate lists for Haldi and Sangeet saved us endless confusion.”",
+      who: "Ananya & Kabir — Udaipur, 260 guests",
+      rating: "5.0",
+    },
+    {
+      useCase: "Two-city celebration (Delhi & Mumbai)",
+      quote: "“Our guests loved opening the animated palace gates with music. The hospitality team used the QR check-in list the whole weekend.”",
+      who: "Rhea & Siddharth — New Delhi, 420 guests",
+      rating: "4.9",
+    },
+    {
+      useCase: "Intimate Kerala backwaters wedding",
+      quote: "“Kasavu felt handmade for our families. Out-station travel tracking kept all airport pickups organized without a single frantic call.”",
+      who: "Meera & Arjun — Kumarakom, 140 guests",
+      rating: "5.0",
+    },
+    {
+      useCase: "Nikah & Walima across two venues",
+      quote: "“Mehfil-e-Noor was breathtaking. Guests confirmed for Nikah and Walima separately right from the invite link.”",
+      who: "Zoya & Farhan — Hyderabad, 350 guests",
+      rating: "4.9",
+    },
+  ],
+
+  concierge: {
+    eyebrow: "White-glove concierge",
+    title: "Prefer we handle everything for",
+    rotatingWords: ["families.", "guest lists.", "WhatsApp replies.", "every function."],
+    lede: "Our wedding concierge team sets up your animated invitation, imports your spreadsheet, sends WhatsApp follow-ups, and manages guest queries.",
+    items: [
+      { title: "Full setup in 24 hours", desc: "Share your details and guest sheet — we craft and test every function link." },
+      { title: "Human WhatsApp follow-ups", desc: "Polite, bilingual reminders to guests who haven’t opened or replied yet." },
+      { title: "Travel & room desk", desc: "We collect flight details, assign rooms, and coordinate hospitality sheets." },
+    ],
+  },
+
+  pricing: [
+    {
+      tier: "Free Forever",
+      name: "Wedence Free",
+      price: "₹0",
+      tag: "Free forever · No watermark",
+      features: [
+        "Unlimited guests & per-function RSVPs",
+        "Animated digital invitation link",
+        "Event schedule, maps & dress code",
+        "Family wishes wall & photo gallery",
+      ],
+      cta: "Start for free",
+      highlight: false,
+    },
+    {
+      tier: "Most Popular",
+      name: "Signature Templates & WhatsApp",
+      price: "₹799",
+      tag: "One-time per wedding",
+      features: [
+        "Unlock all royal & regional themes",
+        "Official WhatsApp invite & reminder blasts",
+        "Out-station travel, flight & room tracking",
+        "Digital QR check-in passes",
+      ],
+      cta: "Choose Signature",
+      highlight: true,
+    },
+    {
+      tier: "Concierge",
+      name: "Managed by Our Team",
+      price: "₹4,999",
+      tag: "Done-for-you setup & follow-ups",
+      features: [
+        "Everything in Signature included",
+        "Dedicated concierge sets up your site",
+        "Manual WhatsApp RSVP follow-ups",
+        "Weekend hospitality desk support",
+      ],
+      cta: "Book Concierge",
+      highlight: false,
+    },
+  ],
+
+  faqs: [
+    {
+      q: "Is the wedding website really free forever?",
+      a: "Yes. Your animated wedding website, per-function RSVP tracking, and shareable link are completely free with zero watermarks and never expire.",
+    },
+    {
+      q: "Can I invite different guests to different functions?",
+      a: "Yes! Every guest or family gets a personalized view showing only the functions they are invited to—so Haldi can stay intimate while Reception goes to everyone.",
+    },
+    {
+      q: "Do guests need to download an app to RSVP?",
+      a: "No app needed. Guests open your invitation link in any mobile browser or tap directly inside WhatsApp to RSVP in 15 seconds.",
+    },
+    {
+      q: "What does Concierge include?",
+      a: "Our team builds your complete wedding website, imports your Excel/CSV guest list, sends out WhatsApp invitations, follows up politely with non-responders, and manages travel/room details.",
+    },
+    {
+      q: "Can I customize colors, music, and regional traditions?",
+      a: "Yes. All templates support custom background music, bilingual or regional greetings, custom venue maps, and multi-day itineraries.",
+    },
+  ],
+
+  footerCols: [
+    {
+      heading: "Product",
+      links: [
+        { label: "Templates", href: "/templates/" },
+        { label: "Features", href: "/features/" },
+        { label: "WhatsApp Invites", href: "/whatsapp/" },
+        { label: "Pricing", href: "/pricing/" },
+      ],
+    },
+    {
+      heading: "Popular Themes",
+      links: [
+        { label: "Wedding Cinema", href: "/template-preview/wedding-cinema/" },
+        { label: "Bellagio", href: "/template-preview/bellagio/" },
+        { label: "Shiv Parvati", href: "/template-preview/shiv-parvati/" },
+        { label: "Shivani & Shreevathsa", href: "https://shivani-shreevathsa-celebration.lovable.app/", external: true },
+        { label: "Mehfil-e-Noor", href: "/template-preview/mehfil-e-noor/" },
+        { label: "Kasavu", href: "/template-preview/kasavu/" },
+      ],
+    },
+    {
+      heading: "Company",
+      links: [
+        { label: "About", href: "/about/" },
+        { label: "Contact", href: "/contact/" },
+        { label: "FAQ", href: "/#faq" },
+      ],
+    },
+  ],
+};
