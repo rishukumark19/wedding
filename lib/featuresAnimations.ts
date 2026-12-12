@@ -18,8 +18,10 @@ export function initFeaturesAnimations(): () => void {
   };
 
   // 0. Chapter Nav scroll highlight
-  const chapterChips = Array.from(document.querySelectorAll<HTMLElement>('[class*="FeaturesTour-module__"][class*="__chapterChip"]'));
-  const chapters = Array.from(document.querySelectorAll<HTMLElement>('[class*="FeaturesTour-module__"][class*="__chapter"]'));
+  const chapterChips = Array.from(document.querySelectorAll<HTMLElement>('a[class*="FeaturesTour-module__"][class*="__chapterChip"]'));
+  const chapters = Array.from(document.querySelectorAll<HTMLElement>('section[id]')).filter((s) =>
+    s.className.includes("__chapter")
+  );
   const onCls = "FeaturesTour-module__JxaeSG__chapterOn";
   const updateChapterNav = () => {
     const triggerY = window.innerHeight * 0.35;
@@ -32,8 +34,8 @@ export function initFeaturesAnimations(): () => void {
   window.addEventListener("scroll", updateChapterNav, { passive: true });
   updateChapterNav();
 
-  // 1. Hero Tiles cycle (10 tiles, every 880ms)
-  const tiles = Array.from(hero.querySelectorAll<HTMLElement>('[class*="FeaturesTour-module__"][class*="__tile"]'));
+  // 1. Hero Tiles cycle (only the 10 <a> tiles, every 880ms)
+  const tiles = Array.from(hero.querySelectorAll<HTMLElement>('a[class*="FeaturesTour-module__"][class*="__tile"]'));
   if (tiles.length > 0) {
     let tileIdx = tiles.findIndex((t) => t.className.includes("tileLit"));
     if (tileIdx < 0) tileIdx = 0;
@@ -404,16 +406,14 @@ export function initFeaturesAnimations(): () => void {
     addInterval(runChat, 5200);
   }
 
-  // Demo 15: Phone-Number Gated Invite (scenes[14])
-  if (scenes[14]) {
-    const gate = scenes[14].querySelector<HTMLElement>('[class*="__gate"]');
-    if (gate) {
-      let open = false;
-      addInterval(() => {
-        open = !open;
-        gate.classList.toggle("Demos-module__SSQI-q__gateOpen", open);
-      }, 2800);
-    }
+  // Demo 15: Phone-Number Gated Invite
+  const gate = document.querySelector<HTMLElement>('[class*="Demos-module__"][class*="__gate"]');
+  if (gate) {
+    let open = true;
+    addInterval(() => {
+      open = !open;
+      gate.classList.toggle("Demos-module__SSQI-q__gateOpen", open);
+    }, 2600);
   }
 
   // Demo 16: Hotel Room Allotment (scenes[15])
@@ -466,10 +466,12 @@ export function initFeaturesAnimations(): () => void {
     obs.observe(scenes[16]);
   }
 
-  // Demo 18: Live Budget Bars & Over-Budget Alert (scenes[17])
-  if (scenes[17]) {
-    const bars = Array.from(scenes[17].querySelectorAll<HTMLElement>('[class*="__barTrack"] > *'));
-    const alertEl = scenes[17].querySelector<HTMLElement>('[class*="__alert"]');
+  // Demo 18: Live Budget Bars & Over-Budget Alert
+  const budgetEl = document.querySelector<HTMLElement>('[class*="Demos-module__"][class*="__budget"]');
+  const budgetScene = budgetEl?.closest<HTMLElement>('[class*="__sceneDemo"]') || budgetEl?.parentElement;
+  if (budgetScene) {
+    const bars = Array.from(budgetScene.querySelectorAll<HTMLElement>('[class*="__barTrack"] > *'));
+    const alertEl = budgetScene.querySelector<HTMLElement>('[class*="__alert"]');
     const runBudget = () => {
       bars.forEach((b) => {
         b.style.transition = "none";
@@ -522,10 +524,11 @@ export function initFeaturesAnimations(): () => void {
     }, 1100);
   }
 
-  // Demo 21: AI Wedding Assistant (scenes[20])
-  if (scenes[20]) {
-    const q = scenes[20].querySelector<HTMLElement>('[class*="__askQ"]');
-    const a = scenes[20].querySelector<HTMLElement>('[class*="__askA"]');
+  // Demo 21: AI Wedding Assistant
+  const askEl = document.querySelector<HTMLElement>('[class*="Demos-module__"][class*="__ask"]');
+  if (askEl) {
+    const q = askEl.querySelector<HTMLElement>('[class*="__askQ"]');
+    const a = askEl.querySelector<HTMLElement>('[class*="__askA"]');
     const runAsk = () => {
       if (q) {
         q.style.transition = "none";
