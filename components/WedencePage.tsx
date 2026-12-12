@@ -87,6 +87,34 @@ export function WedencePage({ html, extraCss = [] }: WedencePageProps) {
       }
     });
 
+    // 4b. SignatureWrite handwriting clip-path wipe animation ("handled.", "run it.", "Leave the rest to us.", "shown, not told.")
+    document.querySelectorAll<HTMLElement>('[style*="clip-path"]').forEach((el) => {
+      const cp = el.style.clipPath || getComputedStyle(el).clipPath;
+      if (cp && cp.includes("105%")) {
+        const revealClip = () => {
+          el.style.transition = "clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s";
+          el.style.clipPath = "inset(-40% -12% -40% -12%)";
+        };
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 1.1) {
+          requestAnimationFrame(revealClip);
+        } else if ("IntersectionObserver" in window) {
+          const obs = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((e) => e.isIntersecting)) {
+                revealClip();
+                obs.disconnect();
+              }
+            },
+            { threshold: 0.05 }
+          );
+          obs.observe(el);
+        } else {
+          revealClip();
+        }
+      }
+    });
+
     // 5. Sticky .sheet sections negative top offset + ResizeObserver
     const sheets = Array.from(document.querySelectorAll<HTMLElement>('[class*="Landing-module__"][class*="__sheet"]'));
     const updateStickySheets = () => {
