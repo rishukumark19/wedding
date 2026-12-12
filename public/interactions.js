@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const iframe = document.createElement('iframe');
           iframe.src = `${base}/eur1`;
           iframe.title = 'Live wedding invitation demo';
-          iframe.style.cssText = 'width:100%;height:100%;border:0;position:absolute;inset:0;z-index:2;border-radius:inherit;background:#0d1323;';
+          iframe.style.cssText = 'width:100%;height:100%;border:0;position:absolute;inset:0;z-index:20;border-radius:inherit;background:#0d1323;';
           container.appendChild(iframe);
         }
         btn.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
@@ -307,6 +307,8 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.style.transition = 'opacity 0.4s ease';
         btn.style.opacity = '0';
         btn.style.pointerEvents = 'none';
+        const curtainWrap = btn.closest('[class*="curtain"]');
+        if (curtainWrap) curtainWrap.style.pointerEvents = 'none';
       });
     }
   });
