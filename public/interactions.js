@@ -275,7 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         const container = btn.parentElement;
         if (container && !container.querySelector('iframe')) {
-          const base = location.pathname.startsWith('/wedence-wedding-website') ? '/wedence-wedding-website' : '';
+          const base = location.pathname.startsWith('/wedding') ? '/wedding' : '';
           const iframe = document.createElement('iframe');
           iframe.src = `${base}/eur1`;
           iframe.title = 'Live wedding invitation demo';
