@@ -290,6 +290,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // 6b. /eur1 (and bellagio) curtain open fallback when "TAP TO OPEN THE INVITATION" is clicked
+  document.querySelectorAll('button').forEach((btn) => {
+    if (btn.textContent && btn.textContent.toLowerCase().includes('tap to open the invitation')) {
+      btn.addEventListener('click', () => {
+        const left = document.querySelector('[class*="curtainLeft"]');
+        const right = document.querySelector('[class*="curtainRight"]');
+        if (left) {
+          left.style.transition = 'transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)';
+          left.style.transform = 'translateX(-100%)';
+        }
+        if (right) {
+          right.style.transition = 'transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)';
+          right.style.transform = 'translateX(100%)';
+        }
+        btn.style.transition = 'opacity 0.4s ease';
+        btn.style.opacity = '0';
+        btn.style.pointerEvents = 'none';
+      });
+    }
+  });
+
   // 7. #demos & #stories DriftRail auto-drift + click-and-drag
   document.querySelectorAll('[class*="DriftRail-module__"][class*="__rail"]').forEach((rail) => {
     let paused = false;
