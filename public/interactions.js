@@ -269,10 +269,19 @@ document.addEventListener('DOMContentLoaded', () => {
     updateJourney();
   }
 
-  // 6. #top Hero "Tap to open the invite" button
+  // 6. #top Hero "Tap to open the invite" button -> mount live /eur1 iframe inside the phone
   document.querySelectorAll('button').forEach((btn) => {
     if (btn.textContent && btn.textContent.toLowerCase().includes('tap to open the invite')) {
       btn.addEventListener('click', () => {
+        const container = btn.parentElement;
+        if (container && !container.querySelector('iframe')) {
+          const base = location.pathname.startsWith('/wedence-wedding-website') ? '/wedence-wedding-website' : '';
+          const iframe = document.createElement('iframe');
+          iframe.src = `${base}/eur1`;
+          iframe.title = 'Live wedding invitation demo';
+          iframe.style.cssText = 'width:100%;height:100%;border:0;position:absolute;inset:0;z-index:2;border-radius:inherit;background:#0d1323;';
+          container.appendChild(iframe);
+        }
         btn.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
         btn.style.opacity = '0';
         btn.style.pointerEvents = 'none';
