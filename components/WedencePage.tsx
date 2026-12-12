@@ -498,7 +498,7 @@ export function WedencePage({ html, extraCss = [] }: WedencePageProps) {
     // 14. /whatsapp hero phone animated conversation
     const waChatBody = document.querySelector<HTMLElement>('[class*="WhatsApp-module__"][class*="__body"]');
     let waInterval: ReturnType<typeof setInterval> | null = null;
-    if (waChatBody && waChatBody.children.length === 0) {
+    if (waChatBody) {
       const msgs = [
         { out: false, text: "Priya & Rahul invite you to their wedding celebrations in Jaipur · 25–27 Jan 2027 ✨" },
         { out: false, text: "Tap below to open your personal invitation & RSVP in 15 seconds." },
